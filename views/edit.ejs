@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Student | MyApp</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #b7b6b8, #cccdce);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .edit-box {
+      background: #fff;
+      padding: 35px;
+      border-radius: 15px;
+      width: 420px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      animation: slideUp 0.6s ease-in-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      font-weight: bold;
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 6px;
+      display: block;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+      background: #f9f9f9;
+    }
+    input:focus, select:focus {
+      border-color: #2575fc;
+      background: #fff;
+    }
+    .current-profile {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .current-profile img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid #2575fc;
+      object-fit: cover;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .back-link {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+    .back-link a {
+      color: #2575fc;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="edit-box">
+    <h2>Edit Student</h2>
+
+    <div class="current-profile">
+      <img src="/upload/<%= studentdata.Profile %>" alt="Current Profile">
+      <p>Current Profile</p>
+    </div>
+
+    <form action="/edit/<%=studentdata._id %>" method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Update Profile</label>
+        <input type="file" name="Profile">
+      </div>
+      <div class="form-group">
+        <label>Student Name</label>
+        <input type="text" name="studName" value="<%= studentdata.studName %>" required>
+      </div>
+      <div class="form-group">
+        <label>Student Email</label>
+        <input type="email" name="studEmail" value="<%= studentdata.studEmail %>" required>
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <select name="gender" required>
+          <option value="Male" <%= studentdata.gender === "Male" ? "selected" : "" %>>Male</option>
+          <option value="Female" <%= studentdata.gender === "Female" ? "selected" : "" %>>Female</option>
+          <option value="Other" <%= studentdata.gender === "Other" ? "selected" : "" %>>Other</option>
+        </select>
+      </div>
+      <button class="btn" type="submit">Update</button>
+    </form>
+
+    <div class="back-link">
+      <a href="/dashboard">⬅ Back to Dashboard</a>
+    </div>
+  </div>
+
+</body>
+</html>
